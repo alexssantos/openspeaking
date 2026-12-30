@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR" data-accent="tangerine">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenSpeaking: converse em inglês por voz com uma professora de IA</title>
+  <meta name="description" content="Pratique inglês falando de verdade, do A1 ao C2. Conversa por voz em tempo real, mapa de skills, avaliação por seis critérios e gravações para ver sua evolução. Para Windows e Linux." />
+  <link rel="icon" href="assets/openspeaking-mark.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://alexssantos.github.io/openspeaking/" />
+  <meta name="theme-color" content="#1C1C1F" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OpenSpeaking" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://alexssantos.github.io/openspeaking/" />
+  <meta property="og:title" content="OpenSpeaking: converse em inglês por voz com uma professora de IA" />
+  <meta property="og:description" content="Mapa de skills A1→C2, conversa por voz, avaliação por seis critérios e gravações da sua evolução. Windows e Linux." />
+  <meta property="og:image" content="https://alexssantos.github.io/openspeaking/assets/og-openspeaking.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="OpenSpeaking: converse em inglês por voz, do A1 ao C2" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    // Tema antes da primeira pintura (igual ao app, D-33): salvo > preferência do sistema.
+    (function () {
+      var t = null; try { t = localStorage.getItem('os:theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 3l7 4v8l-7 4-7-4V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2" fill="currentColor"/></symbol>
+      <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-free" viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.8 5 3.5 5 1.6 5 3.5-2.2 3-5 3-5-1.1-5-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1-.5 8.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#topo" aria-label="OpenSpeaking, início">
+        <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><use href="assets/openspeaking-mark.svg#m"/></svg>
+        <span>Open<b>Speaking</b></span>
+      </a>
+      <nav aria-label="Principal">
+        <a href="#como">Como funciona</a>
+        <a href="#integracao">Integração</a>
+        <a href="#instalar">Instalar</a>
+        <a href="#faq">Perguntas</a>
+        <button class="icon-btn" id="theme" type="button" aria-label="Alternar tema claro e escuro"><svg width="20" height="20" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <a class="btn btn--primary btn--sm keep js-download" href="#instalar">Baixar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="hexfloat" style="left:-40px;top:90px" aria-hidden="true" data-par="0.12"><svg width="180" height="180" viewBox="0 0 100 100"><path d="M50 4l40 23v46L50 96 10 73V27z" fill="currentColor"/></svg></div>
+      <div class="hexfloat" style="right:6%;bottom:30px;animation-delay:-4s" aria-hidden="true" data-par="-0.1"><svg width="110" height="110" viewBox="0 0 100 100"><path d="M50 4l40 23v46L50 96 10 73V27z" fill="none" stroke="currentColor" stroke-width="5"/></svg></div>
+      <div class="wrap">
+        <div>
+          <p class="eyebrow rv">Inglês por voz, do A1 ao C2</p>
+          <h1 class="rv" style="--d:1">Fale inglês de verdade, <span class="ink">com quem escuta</span> e corrige na hora certa.</h1>
+          <p class="lead rv" style="--d:2">O OpenSpeaking é um app de desktop em que você conversa em tempo real com uma professora de IA, treina uma skill por vez e vê no mapa o que já consegue fazer, com gravações para provar sua evolução.</p>
+          <div class="ctas rv" style="--d:3">
+            <a class="btn btn--primary js-download" href="#instalar" id="hero-dl">Baixar o OpenSpeaking</a>
+            <a class="btn btn--ghost" href="#instalar" data-tab-link="auto">Instalar pelo terminal</a>
+          </div>
+          <ul class="facts rv" style="--d:4">
+            <li>Windows e Linux (macOS em breve)</li>
+            <li>Modo sem custo: Groq ou tudo local</li>
+            <li>Suas gravações ficam no seu computador</li>
+          </ul>
+        </div>
+        <div class="rv" style="--d:2">
+          <div class="callcard" id="callcard" role="img" aria-label="Exemplo ilustrativo de uma conversa: a professora pede o nome e a origem, o aluno responde e recebe uma correção.">
+            <div class="callcard__bar"><span class="chip">A1</span><b>Apresentar-se</b><span>· Etapa 2 de 6</span><i class="dot-live" aria-hidden="true"></i></div>
+            <div class="callcard__body" aria-hidden="true">
+              <div class="bubble bubble--teacher" style="--i:0"><small>Professora</small>Hi! I'm Emma. What's your name, and where are you from?</div>
+              <div class="bubble bubble--me" style="--i:1"><small>Você</small>My name is Ana. I am from Brazil.</div>
+              <div class="fix" style="--i:2"><s>I am from Brazil</s> <b>I'm from Brazil</b><span class="chip">mais natural</span></div>
+              <div class="bubble bubble--teacher" style="--i:3"><small>Professora</small>Nice to meet you, Ana! What do you do?</div>
+            </div>
+            <div class="callcard__mic" aria-hidden="true">
+              <div class="wave" id="wave"></div>
+              <span class="micbtn"><svg width="24" height="24"><use href="#i-mic"/></svg></span>
+            </div>
+          </div>
+          <p class="note-ill">Exemplo ilustrativo da tela de conversa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow rv">Como funciona</p>
+          <h2 class="rv">Cada prática segue seis etapas, sem decoreba.</h2>
+          <p class="lead rv">Você escolhe uma skill, um cenário e um nível. A professora conduz a sessão e deixa as correções para o momento que você combinou.</p>
+        </div>
+        <ol class="stages" id="stages">
+          <li class="stage rv"><span class="stage__n">1</span><div class="stage__c"><h3>Combinado inicial</h3><p>A professora diz o foco da prática e combina como você quer receber feedback: na hora, depois de cada fala ou só no final.</p></div></li>
+          <li class="stage rv"><span class="stage__n">2</span><div class="stage__c"><h3>Primeira prática</h3><p>Você tenta a tarefa da skill pela primeira vez, sem ouvir o modelo antes. É daí que saem as primeiras evidências.</p></div></li>
+          <li class="stage rv"><span class="stage__n">3</span><div class="stage__c"><h3>Conversa recíproca</h3><p>Perguntas e respostas nos dois sentidos, como numa conversa de verdade: você responde, pergunta e pede para repetir.</p></div></li>
+          <li class="stage rv"><span class="stage__n">4</span><div class="stage__c"><h3>Pausa e ajuste</h3><p>Num ponto natural, a professora pergunta se o jeito de corrigir está bom ou se prefere mudar.</p></div></li>
+          <li class="stage rv"><span class="stage__n">5</span><div class="stage__c"><h3>Variação de contexto</h3><p>Outra pessoa, outra situação, a mesma skill. Mostra se você domina a habilidade ou só decorou um diálogo.</p></div></li>
+          <li class="stage rv"><span class="stage__n">6</span><div class="stage__c"><h3>Feedback e fechamento</h3><p>Um parecer com trechos do que você disse e do seu áudio, e a sugestão da próxima prática.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="integ" id="integracao">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow rv">Tudo conectado</p>
+          <h2 class="rv">Voz, avaliação, mapa e gravações alimentam umas às outras.</h2>
+          <p class="lead rv">Nada fica solto numa tela separada: o que você fala vira evidência, a evidência move o mapa e o mapa decide o que praticar em seguida.</p>
+        </div>
+        <div class="integ__stage">
+          <div class="flow rv" aria-hidden="true">
+            <svg viewBox="0 0 520 520">
+              <path class="edge" d="M335 52 Q425 52 425 228"/><path class="edge" d="M425 292 Q425 468 335 468"/><path class="edge" d="M185 468 Q95 468 95 292"/><path class="edge" d="M95 228 Q95 52 185 52"/>
+              <path class="pulse" d="M335 52 Q425 52 425 228"/><path class="pulse" style="animation-delay:-.8s" d="M425 292 Q425 468 335 468"/><path class="pulse" style="animation-delay:-1.6s" d="M185 468 Q95 468 95 292"/><path class="pulse" style="animation-delay:-2.4s" d="M95 228 Q95 52 185 52"/>
+              <g class="node" data-n="0"><rect x="185" y="20" width="150" height="64" rx="20"/><text x="260" y="48">Voz</text><text class="sub" x="260" y="68">conversa ao vivo</text></g>
+              <g class="node" data-n="1"><rect x="350" y="228" width="150" height="64" rx="20"/><text x="425" y="256">Avaliação</text><text class="sub" x="425" y="276">seis critérios</text></g>
+              <g class="node" data-n="2"><rect x="185" y="436" width="150" height="64" rx="20"/><text x="260" y="464">Mapa</text><text class="sub" x="260" y="484">skills A1→C2</text></g>
+              <g class="node" data-n="3"><rect x="20" y="228" width="150" height="64" rx="20"/><text x="95" y="256">Gravações</text><text class="sub" x="95" y="276">compare tentativas</text></g>
+              <text x="260" y="254" text-anchor="middle" style="fill:var(--color-text);font:700 20px var(--font-family-sans)">Cada sessão</text>
+              <text x="260" y="282" text-anchor="middle" style="fill:var(--color-text-2);font:500 15px var(--font-family-sans)">prepara a próxima</text>
+            </svg>
+          </div>
+          <ul class="areas" id="areas">
+            <li class="area rv" data-n="0"><span class="ic"><svg width="22" height="22"><use href="#i-mic"/></svg></span><div><h3>Voz</h3><p>Conversa em tempo real, no nível e no cenário da skill. As correções aparecem no ritmo que você escolheu.</p></div></li>
+            <li class="area rv" data-n="1"><span class="ic"><svg width="22" height="22"><use href="#i-bars"/></svg></span><div><h3>Avaliação</h3><p>Seis critérios, cada um com citações do que você disse e trechos de áudio como prova. Nada de nota solta.</p></div></li>
+            <li class="area rv" data-n="2"><span class="ic"><svg width="22" height="22"><use href="#i-map"/></svg></span><div><h3>Mapa</h3><p>A skill concluída acende no mapa e a próxima prática é sugerida a partir do que ainda falta.</p></div></li>
+            <li class="area rv" data-n="3"><span class="ic"><svg width="22" height="22"><use href="#i-rec"/></svg></span><div><h3>Gravações</h3><p>Escolha duas tentativas da mesma skill e ouça lado a lado. A evolução deixa de ser sensação.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="mapa">
+      <div class="wrap map">
+        <div>
+          <p class="eyebrow rv">Mapa de skills</p>
+          <h2 class="rv">Um mapa que cresce do centro para fora.</h2>
+          <p class="lead rv">Cada hexágono é uma situação real, como se apresentar, pedir comida ou combinar um horário. As camadas avançam do A1 ao C2, e o mapa mostra o que você já demonstrou, não um nível inventado por média de notas.</p>
+          <ol class="levels rv" aria-label="Níveis"><li>A1</li><li>A2</li><li>B1</li><li>B2</li><li>C1</li><li>C2</li></ol>
+        </div>
+        <svg class="hexmap rv" id="hexmap" viewBox="-200 -200 400 400" role="img" aria-label="Ilustração do mapa em hexágonos, em seis camadas do A1 ao C2"></svg>
+      </div>
+    </section>
+
+    <section class="criteria" id="avaliacao">
+      <div class="wrap crit">
+        <div>
+          <p class="eyebrow rv">Avaliação</p>
+          <h2 class="rv">Feedback que mostra onde, não só quanto.</h2>
+          <ul class="ticks rv">
+            <li>Seis critérios: comunicação, vocabulário, gramática em uso, pronúncia, compreensão e troca, apoio e autonomia.</li>
+            <li>Cada parecer cita o que você falou e aponta o trecho de áudio.</li>
+            <li>Sotaque não é erro: a pronúncia é medida pela compreensão.</li>
+            <li>Sem evidência suficiente, o app diz "inconclusivo" em vez de chutar.</li>
+          </ul>
+        </div>
+        <div class="panel rv" id="critpanel">
+          <p class="eyebrow" style="margin-bottom:18px">Exemplo ilustrativo de relatório</p>
+          <ul class="bars">
+            <li style="--d:0"><div class="row"><b>Comunicação</b><span>Demonstrado</span></div><div class="track"><i style="--v:.9"></i></div></li>
+            <li style="--d:1"><div class="row"><b>Vocabulário</b><span>Demonstrado</span></div><div class="track"><i style="--v:.8"></i></div></li>
+            <li style="--d:2"><div class="row"><b>Gramática em uso</b><span>Em desenvolvimento</span></div><div class="track"><i style="--v:.55"></i></div></li>
+            <li style="--d:3"><div class="row"><b>Pronúncia</b><span>Em desenvolvimento</span></div><div class="track"><i style="--v:.6"></i></div></li>
+            <li style="--d:4"><div class="row"><b>Compreensão e troca</b><span>Demonstrado</span></div><div class="track"><i style="--v:.85"></i></div></li>
+            <li style="--d:5"><div class="row"><b>Apoio e autonomia</b><span>Demonstrado</span></div><div class="track"><i style="--v:.75"></i></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="telas">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow rv">O app</p>
+          <h2 class="rv">Calmo para falar, claro para acompanhar.</h2>
+          <p class="lead rv">Capturas reais do OpenSpeaking, nos temas claro e escuro. A cor de destaque é tangerina ou limão, à sua escolha.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot shot--wide rv"><img src="assets/app-map.webp" width="2200" height="1440" loading="lazy" alt="Mapa de skills do OpenSpeaking com hexágonos em camadas e o painel da skill selecionada" data-par-img /><figcaption>O mapa: cinco trilhas de assuntos, seis níveis e a skill sugerida em destaque.</figcaption></figure>
+          <figure class="shot rv"><img src="assets/app-home.webp" width="2200" height="1440" loading="lazy" alt="Tela Praticar no tema claro, com a sugestão do dia, a meta e o mini-mapa" data-par-img /><figcaption>Praticar, no tema claro: sugestão do dia e meta.</figcaption></figure>
+          <figure class="shot rv" style="--d:1"><img src="assets/app-settings.webp" width="2200" height="1440" loading="lazy" alt="Tela de Ajustes com o início rápido: modo local ou nuvem grátis com Groq" data-par-img /><figcaption>Ajustes: início rápido com modo local ou Groq.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="integ" id="gratis">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow rv">Comece sem gastar</p>
+          <h2 class="rv">Dois caminhos prontos, um botão para aplicar.</h2>
+          <p class="lead rv">O início rápido configura todas as etapas da voz de uma vez e confere se a chave ou o serviço local está funcionando antes de você entrar na chamada.</p>
+        </div>
+        <div class="paths">
+          <div class="card rv"><span class="ic"><svg width="22" height="22"><use href="#i-cloud"/></svg></span><h3>Nuvem grátis com Groq</h3><p>Uma chave gratuita, sem cartão. Reconhecimento de fala e conversa rodam na Groq, com a voz do seu sistema.</p></div>
+          <div class="card rv" style="--d:1"><span class="ic"><svg width="22" height="22"><use href="#i-pc"/></svg></span><h3>Tudo no seu computador</h3><p>Whisper, Ollama e Kokoro locais, sem chave e sem enviar sua voz para fora. Um script no Windows prepara os serviços.</p></div>
+          <div class="card rv" style="--d:2"><span class="ic"><svg width="22" height="22"><use href="#i-swap"/></svg></span><h3>Troque quando quiser</h3><p>Cada etapa é um provedor intercambiável: OpenAI Realtime, Deepgram, ElevenLabs e outros, com a sua chave.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="depoimentos" hidden>
+      <div class="wrap">
+        <div class="sec-head"><p class="eyebrow rv">Quem usa</p><h2 class="rv">O que dizem sobre o OpenSpeaking.</h2></div>
+        <div class="quotes" id="quotes"></div>
+      </div>
+    </section>
+
+    <section class="install" id="instalar">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow rv">Instalar</p>
+          <h2 class="rv">Um comando no terminal e pronto.</h2>
+          <p class="lead rv">O comando baixa a última versão publicada, confere o arquivo e instala. O app avisa sozinho quando sair uma versão nova.</p>
+        </div>
+        <div class="rv">
+          <div class="tabs" role="tablist" aria-label="Sistema">
+            <button role="tab" type="button" data-os="windows" aria-selected="true">Windows</button>
+            <button role="tab" type="button" data-os="mac" aria-selected="false">macOS</button>
+            <button role="tab" type="button" data-os="linux" aria-selected="false">Linux</button>
+          </div>
+          <div class="term" id="term" data-os="windows">
+            <div class="term__bar"><i></i><i></i><i></i><span id="term-title">PowerShell</span></div>
+            <div class="term__row">
+              <code id="cmd">irm https://alexssantos.github.io/openspeaking/install.ps1 | iex</code>
+              <button class="btn btn--primary btn--sm" id="copy" type="button"><svg width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar</span></button>
+            </div>
+            <p class="term__hint" id="term-hint">Abra o PowerShell (não precisa ser administrador) e cole o comando. Para uma versão específica: <code>$env:OPENSPEAKING_VERSION='0.2.0'</code> antes do comando.</p>
+          </div>
+        </div>
+
+        <div class="dl-main">
+          <a class="btn btn--primary js-download" id="dl-best" href="#instalar">Baixar a última versão</a>
+          <span class="meta" id="dl-meta" role="status">Buscando a última versão…</span>
+        </div>
+        <div class="plats" id="dl-plats">
+          <div class="plat" data-os="windows"><h3>Windows</h3><p class="req">Windows 10 ou mais novo, 64 bits</p><div class="files"></div><p class="howto">Se aparecer "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></div>
+          <div class="plat" data-os="mac"><h3>macOS</h3><p class="req" id="mac-req">macOS 12 ou mais novo</p><div class="files"></div><p class="howto" id="mac-howto">Arraste o app para Aplicativos. Se o macOS não deixar abrir: <code>xattr -cr /Applications/OpenSpeaking.app</code></p></div>
+          <div class="plat" data-os="linux"><h3>Linux</h3><p class="req">x86_64; o AppImage roda em qualquer distribuição</p><div class="files"></div></div>
+        </div>
+        <div class="older" id="dl-older" hidden><h3>Versões anteriores</h3></div>
+        <p class="dl-note" id="dl-note" hidden></p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="sec-head"><p class="eyebrow rv">Perguntas</p><h2 class="rv">O que costumam perguntar.</h2></div>
+        <div class="faq rv">
+          <details><summary>Preciso pagar para usar?</summary><p>O app não cobra. A voz usa provedores que você escolhe: pode ser o modo local (tudo no seu computador) ou a Groq com uma chave gratuita. Provedores pagos, como OpenAI Realtime, são opcionais e cobrados por eles, com a sua chave.</p></details>
+          <details><summary>Minhas gravações vão para a nuvem?</summary><p>As sessões, transcrições e gravações ficam salvas no seu computador. O áudio só sai da máquina para o provedor que você configurou para reconhecer a fala; no modo local, nada sai.</p></details>
+          <details><summary>Por que o sistema avisa ao instalar?</summary><p>O app ainda não tem os certificados pagos da Microsoft e da Apple, então o Windows e o macOS pedem uma confirmação na primeira instalação. No Windows, use Mais informações, Executar assim mesmo. No macOS, rode <code>xattr -cr /Applications/OpenSpeaking.app</code> ou use Ajustes do Sistema, Privacidade e Segurança, Abrir Mesmo Assim.</p></details>
+          <details><summary>Como o app se atualiza?</summary><p>Ao abrir, o OpenSpeaking compara a sua versão com a última publicada e oferece a atualização, assinada e verificada pelo próprio app. Também dá para reinstalar com o comando acima a qualquer momento.</p></details>
+          <details><summary>Isso certifica meu nível de inglês?</summary><p>Não. O OpenSpeaking descreve o que você demonstrou em cada skill, com evidências. Não é um exame nem um certificado de proficiência.</p></details>
+          <details><summary>Preciso de internet?</summary><p>Para falar, depende dos provedores: no modo local não, na Groq ou na OpenAI sim. Histórico e gravações abrem offline.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <h2 class="rv">Sua primeira conversa leva poucos minutos.</h2>
+        <p class="lead rv">Instale, aplique o início rápido, escolha "Apresentar-se" e comece a falar.</p>
+        <div class="ctas rv"><a class="btn btn--primary js-download" href="#instalar">Baixar o OpenSpeaking</a><a class="btn btn--ghost" href="#instalar" data-tab-link="auto">Instalar pelo terminal</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 OpenSpeaking</span>
+      <span><a href="#instalar">Versões</a> · <a href="https://github.com/alexssantos/openspeaking/releases">Releases no GitHub</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
